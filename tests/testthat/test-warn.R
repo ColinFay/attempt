@@ -141,6 +141,9 @@ test_that("any, all and none works", {
     .p = is.character,
     msg = "y should be numeric"
   ))
+  expect_error(stop_if_none(c(TRUE, TRUE), msg = "Error"), NA)
+  expect_error(stop_if_none(c(TRUE, FALSE), msg = "Error"), NA)
+  expect_error(stop_if_none(c(FALSE, FALSE), msg = "Error"), "Error")
 
   expect_warning(warn_if_all(
     .l = 1:14,
@@ -171,6 +174,7 @@ test_that("any, all and none works", {
     .p = ~ .x == 10,
     msg = "b should be 10"
   ))
+  expect_warning(warn_if_none(c(TRUE, FALSE), msg = "Warning"), NA)
 
   expect_message(message_if_any(
     .l = letters,
@@ -205,4 +209,5 @@ test_that("any, all and none works", {
       is.numeric(vec)
     }
   ))
+  expect_message(message_if_none(c(TRUE, FALSE), msg = "Message"), NA)
 })

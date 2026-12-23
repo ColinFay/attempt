@@ -112,7 +112,7 @@ if_none <- function(
   .p = isTRUE,
   .f
 ) {
-  res <- any(
+  res <- all(
     sapply(
       .l,
       Negate(
